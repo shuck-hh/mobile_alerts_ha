@@ -1,5 +1,5 @@
 # mobile_alerts_ha
-A HomeAssistant custom component to use [MobileAlerts](https://mobile-alerts.eu) devices (Technoline/Technotrade)
+A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.eu) devices (Technoline/Technotrade)
 
 >[!NOTE]
 >This was partially made made using AI, but 100% of the code was checked my me (a human)
@@ -12,6 +12,10 @@ Currently, it's not published to the Marketplace (formely HACS) so you need to m
 4. Done!
 
 I'm planning to release this to HACS soon
+
+## Currently supported sensor types
+- Temperature sensors
+More coming soon
 
 ## Special Thanks To:
 - [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts) which I too inspiration of and
