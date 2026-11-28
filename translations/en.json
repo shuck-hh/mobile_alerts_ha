@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Mobile Alerts verbinden",
+        "description": "Gib deine Phone-ID aus der Mobile Alerts App sowie die IDs deiner Sensoren ein.",
+        "data": {
+          "phone_id": "Phone-ID",
+          "device_ids": "Geräte-ID(s)"
+        },
+        "data_description": {
+          "phone_id": "Die 12-stellige ID aus den Einstellungen der Smartphone-App.",
+          "device_ids": "Eine oder mehrere 12-stellige Sensor-IDs, durch Kommas getrennt (z. B. 063D2B808FDA, 021A3B4C5D6E)."
+        }
+      }
+    },
+    "error": {
+      "invalid_device_ids": "Bitte gib mindestens eine gültige Geräte-ID ein."
+    }
+  }
+}

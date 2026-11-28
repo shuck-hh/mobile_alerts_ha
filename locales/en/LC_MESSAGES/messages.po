@@ -1,0 +1,44 @@
+# English translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# FIRST AUTHOR <EMAIL@ADDRESS>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-11-28 16:16+0100\n"
+"PO-Revision-Date: 2026-11-28 16:16+0100\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language: en\n"
+"Language-Team: en <LL@li.org>\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: binary_sensor.py:34
+msgid "Batterie OK?"
+msgstr "Battery OK?"
+
+#: config_flow.py:12
+msgid "Phone-ID"
+msgstr "Phone-ID"
+
+#: config_flow.py:13
+msgid "Geräte-ID(s), durch Kommas getrennt"
+msgstr "Device-ID(s), seperated by commas"
+
+#: sensor.py:24
+msgid "Temperatur 1"
+msgstr "Temperature 1"
+
+#: sensor.py:29
+msgid "Temperatur 2"
+msgstr "Temperature 2"
+
+#: sensor.py:34
+msgid "Luftfeuchtigkeit"
+msgstr "Humidity"
+
