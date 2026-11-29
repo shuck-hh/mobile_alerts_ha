@@ -1,34 +1,34 @@
-# mobile_alerts_ha
+#mobile_alerts_ha
 
-A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.eu) devices (Technoline/Technotrade)
+A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.eu/) devices (Technoline/Technotrade).
 
 >[!NOTE]
->This was partially made made using AI, but 100% of the code was checked my me (a human)
+>This project was partially made using AI, but 100% of the code was checked by me (a human).
 
 ## How to use
 
-Currently, it's not published to the Marketplace's (formely HACS) default list so you need to add this repository to the Marketplace sources. It's not that hard though...
+Currently, it's not published to the Marketplace's (former HACS) default list, so you need to add this repository to the Marketplace sources. It's not that hard though...
 
-1. Go to the Marketplace (on HA version 2026.10.* or older, HACS if installed)
-2. Click `Add from link` (may be called slightly different in HACS)
-3. Paste the link to this repository into the text box: `https://github.com/shuck-hh/mobile_alerts_ha`
-4. Click `Add`
-5. Search for `Mobile Alerts for Home Assistant`
-6. Install the latest version
+1. Go to the Marketplace (on HA version 2026.10.* or older, HACS if installed).
+2. Click `Add from link` (may be called slightly different in HACS).
+3. Paste the link to this repository into the text box: `https://github.com/shuck-hh/mobile_alerts_ha`.
+4. Click `Add`.
+5. Search for `Mobile Alerts for Home Assistant`.
+6. Install the latest version.
 7. Done!
 
-The Setup will guide you through the rest.
+The setup will guide you through the rest.
 
-I'm planning to release this to HACS soon
+I'm planning to release this to HACS soon, so you won't have to add this repository manually.
 
 ## Currently supported sensor types
 
-Currently, only temperature sensors with up to two Temperatures are supported, but more is coming soon.
+Currently, only temperature sensors with up to two temperatures are supported, but more is coming soon.
 
 >[!IMPORTANT]
 >THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. IT IS NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
 
 ## Special Thanks To
 
-- [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts) which I took inspiration of and
+- [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts), which I took inspiration from and
 - [sarnau](https://github.com/sarnau) for his [reverse-engineering of the Mobile Alerts API](https://github.com/sarnau/MMMMobileAlerts/blob/master/MobileAlertsGatewayApplicationAPI.markdown)
