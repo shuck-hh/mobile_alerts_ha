@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Activer Mobile Alerts",
+        "description": "Saisissez l'identifiant du téléphone (que vous trouverez par exemple dans l'application mobile) et votre ou vos identifiants de capteur(s)",
+        "data": {
+          "phone_id": "L'identifiant du téléphone",
+          "device_ids": "Identifiants de capteur(s)"
+        },
+        "data_description": {
+          "phone_id": "L'identifiant à 12 chiffres figurant dans les paramètres de l'application pour smartphone.",
+          "device_ids": "Un ou plusieurs identifiants de capteur à 12 chiffres, séparés par des virgules (par exemple : 063D2B808FDA, 021A3B4C5D6E)."
+        }
+      }
+    },
+    "error": {
+      "invalid_device_ids": "Veuillez saisir au moins un identifiant d'appareil valide."
+    }
+  }
+}
