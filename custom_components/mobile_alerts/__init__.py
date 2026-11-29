@@ -8,7 +8,7 @@ PLATFORMS = ["sensor", "binary_sensor"]
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Richtet Mobile Alerts aus einem ConfigEntry ein."""
+    """Setup of coordinator"""
     coordinator = MobileAlertsCoordinator(hass, entry)
     await coordinator.async_config_entry_first_refresh()
 
@@ -19,7 +19,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
-    """Entlädt die Integration sauber."""
+    """Unload cleanly."""
     unload_ok = await hass.config_entries.async_unload_platforms(entry, PLATFORMS)
     if unload_ok:
         hass.data[DOMAIN].pop(entry.entry_id)

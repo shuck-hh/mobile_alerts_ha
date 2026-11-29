@@ -18,7 +18,7 @@ language.install()
 
 DOMAIN = "mobile_alerts"
 
-# Mapping der JSON-Schlüssel auf Home-Assistant-Eigenschaften
+# Mapping of JSON-Schlüssel to Home-Assistant-Eigenschaften
 SENSOR_TYPES = {
     "t1": {
         "name": _("Temperatur 1"),
@@ -41,7 +41,7 @@ SENSOR_TYPES = {
 async def async_setup_entry(
     hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback
 ):
-    """Richtet die Sensoren basierend auf den gefundenen Geräten ein."""
+    """Setup found devices."""
     coordinator: MobileAlertsCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities = []
 
@@ -62,7 +62,7 @@ async def async_setup_entry(
 
 
 class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
-    """Repräsentiert einen einzelnen Messwert eines Mobile Alerts Sensors."""
+    """Represents a single Value of a sensor."""
 
     _attr_state_class = SensorStateClass.MEASUREMENT
     _attr_has_entity_name = True
@@ -87,12 +87,12 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', 'Unbekannt')}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unbekannt'))}",
         )
 
     @property
     def native_value(self):
-        """Liest den aktuellen Wert aus dem neuesten Measurement-Eintrag."""
+        """Reads the new value from coordinator"""
         device_data = self.coordinator.data.get(self.device_id, {})
         measurements = device_data.get("measurements", [])
         if measurements:

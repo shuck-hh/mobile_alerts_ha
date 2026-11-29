@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-28 16:16+0100\n"
-"PO-Revision-Date: 2026-11-28 16:16+0100\n"
+"POT-Creation-Date: 2026-11-29 12:26+0100\n"
+"PO-Revision-Date: 2026-11-29 12:27+0100\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
 "Language-Team: en <LL@li.org>\n"
@@ -18,17 +18,13 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: binary_sensor.py:34
+#: binary_sensor.py:39
 msgid "Batterie OK?"
 msgstr "Battery OK?"
 
-#: config_flow.py:12
-msgid "Phone-ID"
-msgstr "Phone-ID"
-
-#: config_flow.py:13
-msgid "Geräte-ID(s), durch Kommas getrennt"
-msgstr "Device-ID(s), seperated by commas"
+#: binary_sensor.py:53 sensor.py:90
+msgid "Unbekannt"
+msgstr "Unknown"
 
 #: sensor.py:24
 msgid "Temperatur 1"

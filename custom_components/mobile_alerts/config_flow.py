@@ -14,14 +14,14 @@ DATA_SCHEMA = vol.Schema({
 })
 
 class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
-    """Config Flow für Mobile Alerts."""
+    """Config Flow for Mobile Alerts."""
     VERSION = 1
 
     async def async_step_user(self, user_input=None):
         errors = {}
 
         if user_input is not None:
-            # Kommagetrennten String in eine saubere Liste umwandeln
+            # Transform: comma-string -> list
             raw_ids = user_input["device_ids"]
             device_list = [d.strip().upper() for d in raw_ids.split(",") if d.strip()]
 

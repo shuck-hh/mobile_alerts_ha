@@ -20,7 +20,7 @@ DOMAIN = "mobile_alerts"
 async def async_setup_entry(
     hass: HomeAssistant, entry, async_add_entities: AddEntitiesCallback
 ):
-    """Richtet die binären Sensoren (Batteriewarnung) ein."""
+    """Setup of Battery OK? (binary sensor)"""
     coordinator: MobileAlertsCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities = []
 
@@ -32,7 +32,7 @@ async def async_setup_entry(
 
 
 class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
-    """Repräsentiert die Batteriewarnung eines Mobile Alerts Geräts."""
+    """Represents Battery OK? of a Mobile Alerts device."""
 
     _attr_device_class = BinarySensorDeviceClass.BATTERY
     _attr_has_entity_name = True
@@ -45,16 +45,16 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
 
         self._attr_unique_id = f"{device_id}_lowbattery"
 
-        # Verknüpft den Batterie-Sensor mit demselben Gerät wie in sensor.py
+        # Attach to correct device
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', 'Unbekannt')}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unbekannt'))}",
         )
 
     @property
     def is_on(self) -> bool | None:
-        """Gibt True zurück, wenn die Batterie schwach ist."""
+        """Sends true if Battery low"""
         device_data = self.coordinator.data.get(self.device_id, {})
         return device_data.get("lowbattery")

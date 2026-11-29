@@ -14,7 +14,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 class MobileAlertsCoordinator(DataUpdateCoordinator):
-    """Koordiniert den Datenabruf für Mobile Alerts."""
+    """Coordinator for Mobile Alerts."""
 
     def __init__(self, hass: HomeAssistant, entry):
         self.client = MobileAlertsClient(
@@ -39,7 +39,7 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
                     raise UpdateFailed("API meldet keinen Erfolg")
 
                 devices = raw_data.get("result", {}).get("devices", [])
-                # Wandelt die Liste in ein Dict um: { "063D2B808FDA": { ...device_data... } }
+                # list -> dict.: { "063D2B808FDA": { ...device_data... } }
                 return {dev["deviceid"]: dev for dev in devices}
 
         except TimeoutError as err:
