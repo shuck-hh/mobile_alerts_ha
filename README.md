@@ -17,6 +17,10 @@ I'm planning to release this to HACS soon
 - Temperature sensors
 More coming soon
 
+>[!IMPORTANT]
+>THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
+
+
 ## Special Thanks To:
 - [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts) which I too inspiration of and
 - [sarnau](https://github.com/sarnau) for his [reverse-engineering of the Mobile Alerts API](https://github.com/sarnau/MMMMobileAlerts/blob/master/MobileAlertsGatewayApplicationAPI.markdown)
