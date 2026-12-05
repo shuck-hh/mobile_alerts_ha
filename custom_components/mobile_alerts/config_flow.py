@@ -1,11 +1,6 @@
 import voluptuous as vol
 from homeassistant import config_entries
 
-import gettext
-
-language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en"], fallback=True)
-language.install()
-
 DOMAIN = "mobile_alerts"
 
 DATA_SCHEMA = vol.Schema({

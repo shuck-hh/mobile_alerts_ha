@@ -13,7 +13,7 @@ from .coordinator import MobileAlertsCoordinator
 
 import gettext
 
-language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en"], fallback=True)
+language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en", "fr"], fallback=True)
 language.install()
 
 DOMAIN = "mobile_alerts"

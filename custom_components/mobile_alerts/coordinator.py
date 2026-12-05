@@ -10,6 +10,11 @@ from homeassistant.helpers.update_coordinator import (
 
 from .lib import MobileAlertsClient
 
+import gettext
+
+language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en", "fr"], fallback=True)
+language.install()
+
 _LOGGER = logging.getLogger(__name__)
 
 
@@ -36,13 +41,13 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
                 raw_data = await self.client.fetch_data()
 
                 if not raw_data or not raw_data.get("success"):
-                    raise UpdateFailed("API meldet keinen Erfolg")
+                    raise UpdateFailed(_("API meldet keinen Erfolg"))
 
                 devices = raw_data.get("result", {}).get("devices", [])
                 # list -> dict.: { "063D2B808FDA": { ...device_data... } }
                 return {dev["deviceid"]: dev for dev in devices}
 
         except TimeoutError as err:
-            raise UpdateFailed("Zeitüberschreitung bei Mobile Alerts") from err
+            raise UpdateFailed(_("Zeitüberschreitung bei Mobile Alerts")) from err
         except Exception as err:
-            raise UpdateFailed(f"Fehler beim Datenabruf: {err}") from err
+            raise UpdateFailed(_(f"Fehler beim Datenabruf: {err}")) from err
