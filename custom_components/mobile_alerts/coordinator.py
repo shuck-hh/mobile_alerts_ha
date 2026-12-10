@@ -32,7 +32,7 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
             hass,
             _LOGGER,
             name="Mobile Alerts",
-            update_interval=timedelta(minutes=7),
+            update_interval=timedelta(minutes=entry.data["data-interval-min"], seconds=entry.data["data-interval-sec"]),
         )
 
     async def _async_update_data(self):
