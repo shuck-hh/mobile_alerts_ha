@@ -3,10 +3,12 @@
     "step": {
       "user": {
         "title": "Mobile Alerts verbinden",
-        "description": "Gib deine Phone-ID aus der Mobile Alerts App sowie die IDs deiner Sensoren ein.",
+        "description": "Gib deine Phone-ID aus der Mobile Alerts App sowie die IDs deiner Sensoren ein.\n Der Standart-Abfrageintervall liegt bei 7 Minuten, er kann aber bei Bedarf geändert werden.",
         "data": {
           "phone_id": "Phone-ID",
-          "device_ids": "Geräte-ID(s)"
+          "device_ids": "Geräte-ID(s)",
+          "data-interval-min": "Abruf-Intervall in Minuten",
+          "data-interval-sec": "Abruf-Intervall in Sekunden"
         },
         "data_description": {
           "phone_id": "Die 12-stellige ID aus den Einstellungen der Smartphone-App.",
@@ -15,7 +17,8 @@
       }
     },
     "error": {
-      "invalid_device_ids": "Bitte gib mindestens eine gültige Geräte-ID ein."
+      "invalid_device_ids": "Bitte gib mindestens eine gültige Geräte-ID ein.",
+      "NaN": "Bitte gib einen gültigen Abfrageintervall ein."
     }
   }
 }
