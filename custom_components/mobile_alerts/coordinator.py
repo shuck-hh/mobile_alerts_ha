@@ -11,8 +11,15 @@ from homeassistant.helpers.update_coordinator import (
 from .lib import MobileAlertsClient
 
 import gettext
+from pathlib import Path
 
-language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en", "fr"], fallback=True)
+_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
+language = gettext.translation(
+    "messages",
+    localedir=str(_LOCALE_DIR),
+    languages=["de-DE", "en", "fr"],
+    fallback=True,
+)
 language.install()
 
 _LOGGER = logging.getLogger(__name__)
@@ -27,6 +34,13 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
             phone_id=entry.data["phone_id"],
             language="de",
         )
+
+        interval = timedelta(
+            minutes=entry.data.get("data-interval-min", 7),
+            seconds=entry.data.get("data-interval-sec", 0),
+        )
+        if interval.total_seconds() <= 0:
+            interval = timedelta(minutes=7)
 
         super().__init__(
             hass,

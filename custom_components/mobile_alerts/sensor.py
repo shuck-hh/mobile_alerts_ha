@@ -12,8 +12,15 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from .coordinator import MobileAlertsCoordinator
 
 import gettext
+from pathlib import Path
 
-language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en", "fr"], fallback=True)
+_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
+language = gettext.translation(
+    "messages",
+    localedir=str(_LOCALE_DIR),
+    languages=["de-DE", "en", "fr"],
+    fallback=True,
+)
 language.install()
 
 DOMAIN = "mobile_alerts"

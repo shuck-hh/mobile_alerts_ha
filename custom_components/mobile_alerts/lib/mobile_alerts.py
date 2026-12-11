@@ -167,7 +167,7 @@ class MobileAlertsClient:
         )
         try:
             with urllib.request.urlopen(request, timeout=self.timeout) as response:
-                response_body = response.read().decode("utf-8")
+                response_body = response.read()
         except urllib.error.HTTPError as error:
             error_body = error.read().decode("utf-8", errors="replace")
             if error.code == 403:
@@ -181,7 +181,8 @@ class MobileAlertsClient:
             ) from error
 
         try:
-            return json.loads(response_body)
+            response_text = response_body.decode("utf-8")
+            return json.loads(response_text)
         except (json.JSONDecodeError, UnicodeDecodeError) as error:
             raise MobileAlertsResponseError(
                 "Mobile Alerts API returned invalid JSON"
