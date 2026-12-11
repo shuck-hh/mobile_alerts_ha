@@ -37,11 +37,14 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             # Transform: comma-string -> list
             raw_ids = user_input["device_ids"]
             device_list = [d.strip().upper() for d in raw_ids.split(",") if d.strip()]
-
+            # Convert Interval fields to integers
+            user_input["data-interval-min"] = int(user_input["data-interval-min"])
+            user_input["data-interval-sec"] = int(user_input["data-interval-sec"])
+            
             # Test Interval fields
-            if not user_input["data-interval-min"].isdigit():
+            if not isinstance(user_input["data-interval-min"], int):
                 errors["data-interval-min"] = "NaN"
-            if user_input["data-interval-sec"].isdigit():
+            if not isinstance(user_input["data-interval-sec"], int):
                 errors["data-interval-sec"] = "NaN"
             
             # Test Device ID(s)

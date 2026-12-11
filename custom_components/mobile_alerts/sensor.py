@@ -21,7 +21,7 @@ DOMAIN = "mobile_alerts"
 # Mapping of JSON-Schlüssel to Home-Assistant-Eigenschaften
 SENSOR_TYPES = {
     "t1": {
-        "name": _("Temperatur 1"),
+        "name": _("Temperatur"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
