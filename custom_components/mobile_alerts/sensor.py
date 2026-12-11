@@ -35,6 +35,22 @@ SENSOR_TYPES = {
         "device_class": SensorDeviceClass.HUMIDITY,
         "unit": PERCENTAGE,
     },
+    "wd": {
+        "name": _("Windrichtung"),
+        "device_class": None,
+        "unit": "°",
+        "icon": "mdi:compass",
+    },
+    "ws": {
+        "name": _("Windgeschwindigkeit"),
+        "device_class": SensorDeviceClass.WIND_SPEED,
+        "unit": "km/h",
+    },
+    "wg": {
+        "name": _("Windböe"),
+        "device_class": SensorDeviceClass.WIND_SPEED,
+        "unit": "km/h",
+    },
 }
 
 
@@ -81,6 +97,8 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
         self._attr_name = sensor_info["name"]
         self._attr_device_class = sensor_info["device_class"]
         self._attr_native_unit_of_measurement = sensor_info["unit"]
+        if "icon" in sensor_info:
+            self._attr_icon = sensor_info["icon"]
 
         # Gruppiert alle Sensoren eines Geräts sauber auf einer Geräteseite in HA
         self._attr_device_info = DeviceInfo(
