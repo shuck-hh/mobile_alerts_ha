@@ -3,7 +3,6 @@
   "name": "Mobile Alerts",
   "categories": [
     "sensors",
-    "sensors.temperature_humidity",
     "hubs_protocols.smart_home_hubs"
   ],
   "codeowners": ["@shuck-hh"],
@@ -11,6 +10,6 @@
   "documentation": "https://github.com/shuck-hh/mobile_alerts_ha",
   "issue_tracker": "https://github.com/shuck-hh/mobile_alerts_ha/issues",
   "iot_class": "cloud_polling",
-  "requirements": ["aiohttp>=3.8.0"],
+  "requirements": ["pandas>=2.0.3"],
   "version": "v0.0.2"
 }
