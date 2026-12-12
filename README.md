@@ -5,6 +5,18 @@ A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.e
 >[!NOTE]
 >This project was partially made using AI, but 100% of the code was checked by me (a human).
 
+## Currently supported sensor types
+
+Currently, only temperature sensors with up to two temperatures are supported, but more is coming soon.
+
+| Sensor type | Tested with these sensors: | Current support |
+| ----------- | -------------------------- | --------------- |
+| Type 3 (Temperature) | MA10300 | 👍 Good, up to two Temperature values and a humidity value |
+| Type 11 (Wind) | MA10660 | 👍Good, displaying WindSpeed (ws), WindGust (wg) and WindDirection (wd) |
+| Type 8 (Rain) | MA10650 | 🟨 Usable, currently only displaying Temperature (t1) and Rain of the last 24h |
+
+Every sensor also displays a low battery warning
+
 ## How to use
 
 Currently, it's not published to the Marketplace's (former HACS) default list, so you need to add this repository to the Marketplace sources. It's not that hard though...
@@ -20,10 +32,6 @@ Currently, it's not published to the Marketplace's (former HACS) default list, s
 The setup will guide you through the rest.
 
 I'm planning to release this to HACS soon, so you won't have to add this repository manually.
-
-## Currently supported sensor types
-
-Currently, only temperature sensors with up to two temperatures are supported, but more is coming soon.
 
 >[!IMPORTANT]
 >THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. IT IS NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
