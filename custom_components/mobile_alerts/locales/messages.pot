@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-05 15:56+0100\n"
+"POT-Creation-Date: 2026-12-12 10:28+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,31 +17,52 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.19.0\n"
 
-#: binary_sensor.py:39
+#: binary_sensor.py:46
 msgid "Batterie OK?"
 msgstr ""
 
-#: binary_sensor.py:53 sensor.py:90
+#: binary_sensor.py:60 sensor.py:123
 msgid "Unbekannt"
 msgstr ""
 
-#: coordinator.py:44
+#: coordinator.py:58
 msgid "API meldet keinen Erfolg"
 msgstr ""
 
-#: coordinator.py:51
+#: coordinator.py:65
 msgid "Zeitüberschreitung bei Mobile Alerts"
 msgstr ""
 
-#: sensor.py:24
-msgid "Temperatur 1"
+#: coordinator.py:67
+#, python-brace-format
+msgid "Fehler beim Datenabruf: {err}"
 msgstr ""
 
-#: sensor.py:29
+#: sensor.py:32
+msgid "Temperatur"
+msgstr ""
+
+#: sensor.py:37
 msgid "Temperatur 2"
 msgstr ""
 
-#: sensor.py:34
+#: sensor.py:42
 msgid "Luftfeuchtigkeit"
+msgstr ""
+
+#: sensor.py:47
+msgid "Windrichtung"
+msgstr ""
+
+#: sensor.py:53
+msgid "Windgeschwindigkeit"
+msgstr ""
+
+#: sensor.py:58
+msgid "Windböe"
+msgstr ""
+
+#: sensor.py:63
+msgid "Regenmenge (letzte 24 Stunden)"
 msgstr ""
 

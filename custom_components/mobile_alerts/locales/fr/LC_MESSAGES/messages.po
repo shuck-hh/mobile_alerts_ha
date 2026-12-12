@@ -1,14 +1,15 @@
 # French translations for Mobile Alerts HA.
 # Copyright (C) 2026 shuck-hh
-# This file is distributed under the same license as the Mobile Alerts HA project.
+# This file is distributed under the same license as the Mobile Alerts HA
+# project.
 # FIRST AUTHOR shuck-hh, 2026.
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: v0.0.2\n"
 "Report-Msgid-Bugs-To: shuck-hh\n"
-"POT-Creation-Date: 2026-12-05 15:56+0100\n"
-"PO-Revision-Date: 2026-12-05 17:24+0100\n"
+"POT-Creation-Date: 2026-12-12 10:28+0100\n"
+"PO-Revision-Date: 2026-12-12 10:31+0100\n"
 "Last-Translator: shuck.\n"
 "Language-Team: fr <LL@li.org>\n"
 "Language: fr\n"
@@ -19,30 +20,54 @@ msgstr ""
 "Generated-By: Babel 2.19.0\n"
 "X-Generator: Poedit 3.10\n"
 
-#: binary_sensor.py:39
+#: binary_sensor.py:46
 msgid "Batterie OK?"
 msgstr "Batterie OK?"
 
-#: binary_sensor.py:53 sensor.py:90
+#: binary_sensor.py:60 sensor.py:123
 msgid "Unbekannt"
 msgstr "Inconnu"
 
-#: coordinator.py:44
+#: coordinator.py:58
 msgid "API meldet keinen Erfolg"
 msgstr "L'API ne signale pas de réussite"
 
-#: coordinator.py:51
+#: coordinator.py:65
 msgid "Zeitüberschreitung bei Mobile Alerts"
 msgstr "Dépassement du délai pour l'API de Mobile Alerts"
 
-#: sensor.py:24
-msgid "Temperatur 1"
-msgstr "Température 1"
+#: coordinator.py:67
+#, python-brace-format
+msgid "Fehler beim Datenabruf: {err}"
+msgstr "Erreur lors de la récupération des données : {err}"
 
-#: sensor.py:29
+#: sensor.py:32
+msgid "Temperatur"
+msgstr "Température"
+
+#: sensor.py:37
 msgid "Temperatur 2"
 msgstr "Température 2"
 
-#: sensor.py:34
+#: sensor.py:42
 msgid "Luftfeuchtigkeit"
 msgstr "Humidité de l'air"
+
+#: sensor.py:47
+msgid "Windrichtung"
+msgstr "Direction du vent"
+
+#: sensor.py:53
+msgid "Windgeschwindigkeit"
+msgstr "Vitesse du vent"
+
+#: sensor.py:58
+msgid "Windböe"
+msgstr "Rafale de vent"
+
+#: sensor.py:63
+msgid "Regenmenge (letzte 24 Stunden)"
+msgstr "Quantité de pluie (au cours des dernières 24h)"
+
+#~ msgid "Temperatur 1"
+#~ msgstr "Température 1"

@@ -64,4 +64,4 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
         except TimeoutError as err:
             raise UpdateFailed(_("Zeitüberschreitung bei Mobile Alerts")) from err
         except Exception as err:
-            raise UpdateFailed(_(f"Fehler beim Datenabruf: {err}")) from err
+            raise UpdateFailed(_("Fehler beim Datenabruf: {err}").format(err=err)) from err
