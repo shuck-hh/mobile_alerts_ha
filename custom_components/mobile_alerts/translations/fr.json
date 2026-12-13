@@ -6,7 +6,9 @@
         "description": "Saisissez l'identifiant du téléphone (que vous trouverez par exemple dans l'application mobile) et votre ou vos identifiants de capteur(s)",
         "data": {
           "phone_id": "L'identifiant du téléphone",
-          "device_ids": "Identifiants de capteur(s)"
+          "device_ids": "Identifiants de capteur(s)",
+          "data-interval-min": "Intervalle de récupération en minutes",
+          "data-interval-sec": "Intervalle de récupération en secondes"
         },
         "data_description": {
           "phone_id": "L'identifiant à 12 chiffres figurant dans les paramètres de l'application pour smartphone.",
@@ -15,7 +17,8 @@
       }
     },
     "error": {
-      "invalid_device_ids": "Veuillez saisir au moins un identifiant d'appareil valide."
+      "invalid_device_ids": "Veuillez saisir au moins un identifiant d'appareil valide.",
+      "NaN": "Veuillez saisir un intervalle de sondage valide."
     }
   }
 }

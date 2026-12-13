@@ -1,11 +1,41 @@
 import voluptuous as vol
 from homeassistant import config_entries
+from homeassistant.helpers.selector import (NumberSelector, NumberSelectorConfig, NumberSelectorMode)
+
+import gettext
+from pathlib import Path
+
+_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
+language = gettext.translation(
+    "messages",
+    localedir=str(_LOCALE_DIR),
+    languages=["de-DE", "en", "fr"],
+    fallback=True,
+)
+language.install()
 
 DOMAIN = "mobile_alerts"
 
 DATA_SCHEMA = vol.Schema({
     vol.Required("phone_id"): str,
     vol.Required("device_ids"): str,
+    vol.Required("data-interval-min", default=7): NumberSelector(
+        NumberSelectorConfig(
+            min=0,
+            max=999,
+            step=1,
+            mode=NumberSelectorMode.BOX
+        )
+    ),
+    vol.Required("data-interval-sec", default=0): NumberSelector(
+        NumberSelectorConfig(
+            min=0,
+            max=59,
+            step=1,
+            mode=NumberSelectorMode.BOX
+        )
+    ),
+
 })
 
 class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -20,16 +50,36 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             raw_ids = user_input["device_ids"]
             device_list = [d.strip().upper() for d in raw_ids.split(",") if d.strip()]
 
-            if not device_list:
-                errors["device_ids"] = "invalid_device_ids"
-            else:
-                return self.async_create_entry(
-                    title=f"Mobile Alerts ({user_input['phone_id']})",
-                    data={
-                        "phone_id": user_input["phone_id"].strip(),
-                        "device_ids": device_list,
-                    },
-                )
+            try:
+                interval_min = int(user_input["data-interval-min"])
+                interval_sec = int(user_input["data-interval-sec"])
+            except (TypeError, ValueError, OverflowError):
+                interval_min = -1
+                interval_sec = -1
+
+            user_input["data-interval-min"] = interval_min
+            user_input["data-interval-sec"] = interval_sec
+
+            if interval_min < 0 or interval_sec < 0 or interval_sec > 59:
+                errors["data-interval-min"] = "NaN"
+                errors["data-interval-sec"] = "NaN"
+            elif interval_min == 0 and interval_sec == 0:
+                errors["data-interval-min"] = "NaN"
+                errors["data-interval-sec"] = "NaN"
+            elif interval_min >= 0 and interval_sec >= 0 and interval_sec <= 59:
+                if interval_min > 0 or interval_sec > 0:
+                    if not device_list:
+                        errors["device_ids"] = "invalid_device_ids"
+                    else:
+                        return self.async_create_entry(
+                            title=f"Mobile Alerts ({user_input['phone_id']})",
+                            data={
+                                "phone_id": user_input["phone_id"].strip(),
+                                "device_ids": device_list,
+                                "data-interval-min": interval_min,
+                                "data-interval-sec": interval_sec,
+                            },
+                        )
 
         return self.async_show_form(
             step_id="user",
