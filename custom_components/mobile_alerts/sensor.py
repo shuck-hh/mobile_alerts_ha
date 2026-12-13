@@ -19,7 +19,7 @@ _LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 language = gettext.translation(
     "messages",
     localedir=str(_LOCALE_DIR),
-    languages=["de-DE", "en", "fr"],
+    languages=["de", "en", "fr"],
     fallback=True,
 )
 language.install()
@@ -29,7 +29,7 @@ DOMAIN = "mobile_alerts"
 # Mapping of JSON-Keys to Home-Assistant-Propertys
 SENSOR_TYPES = {
     "t1": {
-        "name": _("Temperatur"),
+        "name": _("Temperature"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
@@ -44,23 +44,23 @@ SENSOR_TYPES = {
         "unit": PERCENTAGE,
     },
     "wd": {
-        "name": _("Windrichtung"),
+        "name": _("Wind direction"),
         "device_class": None,
         "unit": "°",
         "icon": "mdi:compass",
     },
     "ws": {
-        "name": _("Windgeschwindigkeit"),
+        "name": _("Wind speed"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "wg": {
-        "name": _("Windböe"),
+        "name": _("Wind gust"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "rt": {
-        "name": _("Regenmenge (letzte 24 Stunden)"),
+        "name": _("Rain (last 24h)"),
         "device_class": SensorDeviceClass.PRECIPITATION,
         "unit": "mm",
     },
