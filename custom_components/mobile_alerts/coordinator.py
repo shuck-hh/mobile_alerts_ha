@@ -17,7 +17,7 @@ _LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 language = gettext.translation(
     "messages",
     localedir=str(_LOCALE_DIR),
-    languages=["de-DE", "en", "fr"],
+    languages=["de", "en", "fr"],
     fallback=True,
 )
 language.install()
@@ -55,13 +55,13 @@ class MobileAlertsCoordinator(DataUpdateCoordinator):
                 raw_data = await self.client.fetch_data()
 
                 if not raw_data or not raw_data.get("success"):
-                    raise UpdateFailed(_("API meldet keinen Erfolg"))
+                    raise UpdateFailed(_("API doesn't return success"))
 
                 devices = raw_data.get("result", {}).get("devices", [])
                 # list -> dict.: { "063D2B808FDA": { ...device_data... } }
                 return {dev["deviceid"]: dev for dev in devices}
 
         except TimeoutError as err:
-            raise UpdateFailed(_("Zeitüberschreitung bei Mobile Alerts")) from err
+            raise UpdateFailed(_("Timeout at Mobile Alerts API")) from err
         except Exception as err:
-            raise UpdateFailed(_("Fehler beim Datenabruf: {err}").format(err=err)) from err
+            raise UpdateFailed(_("Error fetching data: {err}").format(err=err)) from err

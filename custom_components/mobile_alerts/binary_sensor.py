@@ -16,7 +16,7 @@ _LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 language = gettext.translation(
     "messages",
     localedir=str(_LOCALE_DIR),
-    languages=["de-DE", "en", "fr"],
+    languages=["de", "en", "fr"],
     fallback=True,
 )
 language.install()
@@ -43,7 +43,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
 
     _attr_device_class = BinarySensorDeviceClass.BATTERY
     _attr_has_entity_name = True
-    _attr_name = _("Batterie OK?")
+    _attr_name = _("Battery OK?")
 
     def __init__(self, coordinator: MobileAlertsCoordinator, device_id: str):
         super().__init__(coordinator)
@@ -57,7 +57,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unbekannt'))}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unknown'))}",
         )
 
     @property

@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v0.0.3\n"
 "Report-Msgid-Bugs-To: shuck-hh\n"
-"POT-Creation-Date: 2026-12-12 10:28+0100\n"
-"PO-Revision-Date: 2026-12-12 10:31+0100\n"
+"POT-Creation-Date: 2026-12-13 15:47+0100\n"
+"PO-Revision-Date: 2026-12-13 15:48+0100\n"
 "Last-Translator: shuck.\n"
 "Language-Team: fr <LL@li.org>\n"
 "Language: fr\n"
@@ -17,57 +17,66 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
-"Generated-By: Babel 2.19.0\n"
-"X-Generator: Poedit 3.10\n"
+"Generated-By: Babel 2.17.0\n"
+"X-Generator: Poedit 3.6\n"
 
 #: binary_sensor.py:46
-msgid "Batterie OK?"
+msgid "Battery OK?"
 msgstr "Batterie OK?"
 
 #: binary_sensor.py:60 sensor.py:123
-msgid "Unbekannt"
+msgid "Unknown"
 msgstr "Inconnu"
 
 #: coordinator.py:58
-msgid "API meldet keinen Erfolg"
-msgstr "L'API ne signale pas de réussite"
+msgid "API doesn't return success"
+msgstr "L'API ne renvoie pas de message de réussite"
 
 #: coordinator.py:65
-msgid "Zeitüberschreitung bei Mobile Alerts"
-msgstr "Dépassement du délai pour l'API de Mobile Alerts"
+msgid "Timeout at Mobile Alerts API"
+msgstr "Délai d'expiration de l'API Mobile Alerts"
 
 #: coordinator.py:67
 #, python-brace-format
-msgid "Fehler beim Datenabruf: {err}"
+msgid "Error fetching data: {err}"
 msgstr "Erreur lors de la récupération des données : {err}"
 
 #: sensor.py:32
-msgid "Temperatur"
+msgid "Temperature"
 msgstr "Température"
 
 #: sensor.py:37
-msgid "Temperatur 2"
+msgid "Temperature 2"
 msgstr "Température 2"
 
 #: sensor.py:42
-msgid "Luftfeuchtigkeit"
-msgstr "Humidité de l'air"
+msgid "Humidity"
+msgstr "Humidité"
 
 #: sensor.py:47
-msgid "Windrichtung"
-msgstr "Direction du vent"
+msgid "Wind direction"
+msgstr ""
 
 #: sensor.py:53
-msgid "Windgeschwindigkeit"
-msgstr "Vitesse du vent"
+msgid "Wind speed"
+msgstr ""
 
 #: sensor.py:58
-msgid "Windböe"
-msgstr "Rafale de vent"
+msgid "Wind gust"
+msgstr ""
 
 #: sensor.py:63
-msgid "Regenmenge (letzte 24 Stunden)"
-msgstr "Quantité de pluie (au cours des dernières 24h)"
+msgid "Rain (last 24h)"
+msgstr ""
+
+#~ msgid "API meldet keinen Erfolg"
+#~ msgstr "L'API ne signale pas de réussite"
+
+#~ msgid "Zeitüberschreitung bei Mobile Alerts"
+#~ msgstr "Dépassement du délai pour l'API de Mobile Alerts"
 
 #~ msgid "Temperatur 1"
 #~ msgstr "Température 1"
+
+#~ msgid "Luftfeuchtigkeit"
+#~ msgstr "Humidité de l'air"

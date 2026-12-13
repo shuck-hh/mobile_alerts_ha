@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: v0.0.3\n"
 "Report-Msgid-Bugs-To: shuck-hh\n"
-"POT-Creation-Date: 2026-12-12 10:28+0100\n"
-"PO-Revision-Date: 2026-12-12 10:29+0100\n"
+"POT-Creation-Date: 2026-12-13 15:47+0100\n"
+"PO-Revision-Date: 2026-12-13 15:51+0100\n"
 "Last-Translator: shuck.\n"
 "Language-Team: en <LL@li.org>\n"
 "Language: en\n"
@@ -17,57 +17,78 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"Generated-By: Babel 2.19.0\n"
-"X-Generator: Poedit 3.10\n"
+"Generated-By: Babel 2.17.0\n"
+"X-Generator: Poedit 3.6\n"
 
 #: binary_sensor.py:46
-msgid "Batterie OK?"
+msgid "Battery OK?"
 msgstr "Battery OK?"
 
 #: binary_sensor.py:60 sensor.py:123
-msgid "Unbekannt"
+msgid "Unknown"
 msgstr "Unknown"
 
 #: coordinator.py:58
-msgid "API meldet keinen Erfolg"
+msgid "API doesn't return success"
 msgstr "API doesn't return success"
 
 #: coordinator.py:65
-msgid "Zeitüberschreitung bei Mobile Alerts"
+msgid "Timeout at Mobile Alerts API"
 msgstr "Timeout at Mobile Alerts API"
 
 #: coordinator.py:67
 #, python-brace-format
-msgid "Fehler beim Datenabruf: {err}"
-msgstr "Error retrieving data: {err}"
+msgid "Error fetching data: {err}"
+msgstr "Error fetching data: {err}"
 
 #: sensor.py:32
-msgid "Temperatur"
+msgid "Temperature"
 msgstr "Temperature"
 
 #: sensor.py:37
-msgid "Temperatur 2"
+msgid "Temperature 2"
 msgstr "Temperature 2"
 
 #: sensor.py:42
-msgid "Luftfeuchtigkeit"
+msgid "Humidity"
 msgstr "Humidity"
 
 #: sensor.py:47
-msgid "Windrichtung"
+msgid "Wind direction"
 msgstr "Wind direction"
 
 #: sensor.py:53
-msgid "Windgeschwindigkeit"
+msgid "Wind speed"
 msgstr "Wind speed"
 
 #: sensor.py:58
-msgid "Windböe"
+msgid "Wind gust"
 msgstr "Wind gust"
 
 #: sensor.py:63
-msgid "Regenmenge (letzte 24 Stunden)"
-msgstr "Rainfall (last 24h)"
+msgid "Rain (last 24h)"
+msgstr "Rain (last 24h)"
+
+#~ msgid "API meldet keinen Erfolg"
+#~ msgstr "API doesn't return success"
+
+#~ msgid "Zeitüberschreitung bei Mobile Alerts"
+#~ msgstr "Timeout at Mobile Alerts API"
 
 #~ msgid "Temperatur 1"
 #~ msgstr "Temperature 1"
+
+#~ msgid "Luftfeuchtigkeit"
+#~ msgstr "Humidity"
+
+#~ msgid "Windrichtung"
+#~ msgstr "Wind Direction"
+
+#~ msgid "Windgeschwindigkeit"
+#~ msgstr "Wind speed"
+
+#~ msgid "Windböe"
+#~ msgstr "Wind gust"
+
+#~ msgid "Regenmenge (letzte 24 Stunden)"
+#~ msgstr "Rain (in the last 24h)"

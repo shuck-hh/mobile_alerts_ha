@@ -19,48 +19,48 @@ _LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 language = gettext.translation(
     "messages",
     localedir=str(_LOCALE_DIR),
-    languages=["de-DE", "en", "fr"],
+    languages=["de", "en", "fr"],
     fallback=True,
 )
 language.install()
 
 DOMAIN = "mobile_alerts"
 
-# Mapping of JSON-Schlüssel to Home-Assistant-Eigenschaften
+# Mapping of JSON-Keys to Home-Assistant-Propertys
 SENSOR_TYPES = {
     "t1": {
-        "name": _("Temperatur"),
+        "name": _("Temperature"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
     "t2": {
-        "name": _("Temperatur 2"),
+        "name": _("Temperature 2"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
     "h": {
-        "name": _("Luftfeuchtigkeit"),
+        "name": _("Humidity"),
         "device_class": SensorDeviceClass.HUMIDITY,
         "unit": PERCENTAGE,
     },
     "wd": {
-        "name": _("Windrichtung"),
+        "name": _("Wind direction"),
         "device_class": None,
         "unit": "°",
         "icon": "mdi:compass",
     },
     "ws": {
-        "name": _("Windgeschwindigkeit"),
+        "name": _("Wind speed"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "wg": {
-        "name": _("Windböe"),
+        "name": _("Wind gust"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "rt": {
-        "name": _("Regenmenge (letzte 24 Stunden)"),
+        "name": _("Rain (last 24h)"),
         "device_class": SensorDeviceClass.PRECIPITATION,
         "unit": "mm",
     },
@@ -74,7 +74,7 @@ async def async_setup_entry(
     coordinator: MobileAlertsCoordinator = hass.data[DOMAIN][entry.entry_id]
     entities = []
 
-    # Über alle abgerufenen Geräte iterieren
+    # Iterate over all devices
     for device_id, device_data in coordinator.data.items():
         measurements = device_data.get("measurements", [])
         if not measurements:
@@ -83,7 +83,7 @@ async def async_setup_entry(
         latest = measurements[0]
         is_rain_sensor = device_data.get("devicetypeid") in (8, "8")
 
-        # Prüfen, welche unserer bekannten Messwerte (t1, t2, h) das Gerät liefert
+        # Check which values (t1, t2, h,...) the device returns
         for key in SENSOR_TYPES:
             if key in latest or (key == "rt" and is_rain_sensor and "r" in latest):
                 entities.append(MobileAlertsSensor(coordinator, device_id, key))
@@ -115,12 +115,12 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
         if "icon" in sensor_info:
             self._attr_icon = sensor_info["icon"]
 
-        # Gruppiert alle Sensoren eines Geräts sauber auf einer Geräteseite in HA
+        # Group all sensor of one device
         self._attr_device_info = DeviceInfo(
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unbekannt'))}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unknown'))}",
         )
 
     @property

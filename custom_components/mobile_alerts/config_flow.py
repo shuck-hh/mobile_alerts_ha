@@ -9,7 +9,7 @@ _LOCALE_DIR = Path(__file__).resolve().parent / "locales"
 language = gettext.translation(
     "messages",
     localedir=str(_LOCALE_DIR),
-    languages=["de-DE", "en", "fr"],
+    languages=["de", "en", "fr"],
     fallback=True,
 )
 language.install()
