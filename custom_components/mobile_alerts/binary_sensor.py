@@ -11,7 +11,7 @@ from .coordinator import MobileAlertsCoordinator
 
 import gettext
 
-language = gettext.translation("messages", localedir="locales", languages=["de-DE", "en", "fr"], fallback=True)
+language = gettext.translation("messages", localedir="locales", languages=["de", "en", "fr"], fallback=True)
 language.install()
 
 DOMAIN = "mobile_alerts"
@@ -36,7 +36,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
 
     _attr_device_class = BinarySensorDeviceClass.BATTERY
     _attr_has_entity_name = True
-    _attr_name = _("Batterie OK?")
+    _attr_name = _("Battery OK?")
 
     def __init__(self, coordinator: MobileAlertsCoordinator, device_id: str):
         super().__init__(coordinator)
@@ -50,7 +50,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unbekannt'))}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unknown'))}",
         )
 
     @property
