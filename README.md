@@ -1,4 +1,4 @@
-# mobile_alerts_ha
+# Mobile Alerts for Home Assistaint
 
 A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.eu/) devices (Technoline/Technotrade).
 
