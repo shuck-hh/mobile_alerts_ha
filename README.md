@@ -34,7 +34,7 @@ I'm planning to release this to HACS soon, so you won't have to add this reposit
 >THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. IT IS NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
 
 >[!NOTE]
->This project was partially made using AI, but 100% of the code was checked by me (a human).
+>Parts of this Project could contain AI-generated content, but 100% of the code was checked by me (a human).
 
 ## Special Thanks To
 
