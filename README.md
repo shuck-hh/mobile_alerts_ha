@@ -1,9 +1,6 @@
-# Mobile Alerts for Home Assistaint
+# Mobile Alerts for Home Assistant
 
 A Home Assistant custom component to use [Mobile Alerts](https://mobile-alerts.eu/) devices (Technoline/Technotrade).
-
->[!NOTE]
->This project was partially made using AI, but 100% of the code was checked by me (a human).
 
 ## Currently supported sensor types
 
@@ -35,6 +32,9 @@ I'm planning to release this to HACS soon, so you won't have to add this reposit
 
 >[!IMPORTANT]
 >THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. IT IS NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
+
+>[!NOTE]
+>This project was partially made using AI, but 100% of the code was checked by me (a human).
 
 ## Special Thanks To
 
