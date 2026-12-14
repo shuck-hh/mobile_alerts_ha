@@ -30,13 +30,13 @@ The setup will guide you through the rest.
 
 I'm planning to release this to HACS soon, so you won't have to add this repository manually.
 
+## Special Thanks To
+
+- [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts), which I took inspiration from and
+- [sarnau](https://github.com/sarnau) for his [reverse-engineering of the Mobile Alerts API](https://github.com/sarnau/MMMMobileAlerts/blob/master/MobileAlertsGatewayApplicationAPI.markdown)
+
 >[!IMPORTANT]
 >THIS IS NOT AN OFFICIAL MOBILE ALERTS SERVICE. IT IS NOT APPROVED BY OR ASSOCIATED WITH TECHNOTRADE OR DATA INFORMATION SERVICES GMBH.
 
 >[!NOTE]
 >Parts of this Project could contain AI-generated content, but 100% of the code was checked by me (a human).
-
-## Special Thanks To
-
-- [dehsgr](https://github.com/dehsgr) for his work on the repository [node-red-contrib-mobilealerts](https://github.com/dehsgr/node-red-contrib-mobilealerts), which I took inspiration from and
-- [sarnau](https://github.com/sarnau) for his [reverse-engineering of the Mobile Alerts API](https://github.com/sarnau/MMMMobileAlerts/blob/master/MobileAlertsGatewayApplicationAPI.markdown)
