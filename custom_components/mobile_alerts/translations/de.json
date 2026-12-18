@@ -1,4 +1,34 @@
 {
+  "entity": {
+    "sensor": {
+      "t1": {
+        "name": "Temperatur"
+      },
+      "t2": {
+        "name": "Temperatur 2"
+      },
+      "h": {
+        "name": "Luftfeuchtigkeit"
+      },
+      "wd": {
+        "name": "Windrichtung"
+      },
+      "ws": {
+        "name": "Windgeschwindigkeit"
+      },
+      "wg": {
+        "name": "Windböe"
+      },
+      "rt": {
+        "name": "Regenmenge (letzte 24h)"
+      }
+    },
+    "binary_sensor": {
+      "battery": {
+        "name": "Batterie OK?"
+      }
+    }
+  },
   "config": {
     "step": {
       "user": {
