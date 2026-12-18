@@ -9,18 +9,6 @@ from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .coordinator import MobileAlertsCoordinator
 
-import gettext
-from pathlib import Path
-
-_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
-language = gettext.translation(
-    "messages",
-    localedir=str(_LOCALE_DIR),
-    languages=["de", "en", "fr"],
-    fallback=True,
-)
-language.install()
-
 DOMAIN = "mobile_alerts"
 
 
@@ -43,7 +31,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
 
     _attr_device_class = BinarySensorDeviceClass.BATTERY
     _attr_has_entity_name = True
-    _attr_name = _("Battery OK?")
+    _attr_translation_key = "battery"
 
     def __init__(self, coordinator: MobileAlertsCoordinator, device_id: str):
         super().__init__(coordinator)
@@ -57,7 +45,7 @@ class MobileAlertsBatterySensor(CoordinatorEntity, BinarySensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unknown'))}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', 'Unknown')}",
         )
 
     @property

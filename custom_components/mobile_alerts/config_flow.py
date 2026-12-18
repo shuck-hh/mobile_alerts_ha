@@ -2,18 +2,6 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers.selector import (NumberSelector, NumberSelectorConfig, NumberSelectorMode)
 
-import gettext
-from pathlib import Path
-
-_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
-language = gettext.translation(
-    "messages",
-    localedir=str(_LOCALE_DIR),
-    languages=["de", "en", "fr"],
-    fallback=True,
-)
-language.install()
-
 DOMAIN = "mobile_alerts"
 
 DATA_SCHEMA = vol.Schema({

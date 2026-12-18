@@ -12,55 +12,36 @@ from homeassistant.util import dt as dt_util
 
 from .coordinator import MobileAlertsCoordinator
 
-import gettext
-from pathlib import Path
-
-_LOCALE_DIR = Path(__file__).resolve().parent / "locales"
-language = gettext.translation(
-    "messages",
-    localedir=str(_LOCALE_DIR),
-    languages=["de", "en", "fr"],
-    fallback=True,
-)
-language.install()
-
 DOMAIN = "mobile_alerts"
 
 # Mapping of JSON-Keys to Home-Assistant-Propertys
 SENSOR_TYPES = {
     "t1": {
-        "name": _("Temperature"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
     "t2": {
-        "name": _("Temperature 2"),
         "device_class": SensorDeviceClass.TEMPERATURE,
         "unit": UnitOfTemperature.CELSIUS,
     },
     "h": {
-        "name": _("Humidity"),
         "device_class": SensorDeviceClass.HUMIDITY,
         "unit": PERCENTAGE,
     },
     "wd": {
-        "name": _("Wind direction"),
         "device_class": None,
         "unit": "°",
         "icon": "mdi:compass",
     },
     "ws": {
-        "name": _("Wind speed"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "wg": {
-        "name": _("Wind gust"),
         "device_class": SensorDeviceClass.WIND_SPEED,
         "unit": "km/h",
     },
     "rt": {
-        "name": _("Rain (last 24h)"),
         "device_class": SensorDeviceClass.PRECIPITATION,
         "unit": "mm",
     },
@@ -108,7 +89,7 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
         device_name = self.coordinator.data[device_id].get("name", device_id)
 
         self._attr_unique_id = f"{device_id}_{sensor_key}"
-        self._attr_name = sensor_info["name"]
+        self._attr_translation_key = sensor_key
         self._attr_device_class = sensor_info["device_class"]
         self._attr_state_class = SensorStateClass.MEASUREMENT
         self._attr_native_unit_of_measurement = sensor_info["unit"]
@@ -120,7 +101,7 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', _('Unknown'))}",
+            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', 'Unknown')}",
         )
 
     @property
