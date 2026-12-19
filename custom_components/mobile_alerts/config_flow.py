@@ -1,12 +1,25 @@
 import voluptuous as vol
 from homeassistant import config_entries
-from homeassistant.helpers.selector import (NumberSelector, NumberSelectorConfig, NumberSelectorMode)
+from homeassistant.helpers.selector import (
+    NumberSelector, 
+    NumberSelectorConfig, 
+    NumberSelectorMode,
+    SelectSelector,
+    SelectSelectorConfig,
+    SelectSelectorMode
+)
 
 DOMAIN = "mobile_alerts"
 
 DATA_SCHEMA = vol.Schema({
     vol.Required("phone_id"): str,
-    vol.Required("device_ids"): str,
+    vol.Required("device_ids"): SelectSelector(
+        SelectSelectorConfig(
+            multiple=True,
+            custom_value=True,
+            mode=SelectSelectorMode.DROPDOWN
+        )
+    ),
     vol.Required("data-interval-min", default=7): NumberSelector(
         NumberSelectorConfig(
             min=0,
@@ -35,8 +48,9 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             # Transform: comma-string -> list
-            raw_ids = user_input["device_ids"]
-            device_list = [d.strip().upper() for d in raw_ids.split(",") if d.strip()]
+            raw_device_ids = user_input["device_ids"]
+            device_list = [d.strip().upper() for d in raw_device_ids.split(",") if d.strip()]
+            device_list = list(dict.fromkeys(device_list))
 
             try:
                 interval_min = int(user_input["data-interval-min"])
