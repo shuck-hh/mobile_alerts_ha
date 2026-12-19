@@ -8,7 +8,7 @@ Currently, only temperature sensors with up to two temperatures are supported, b
 
 | Sensor type | Tested with these sensors: | Current support |
 | ----------- | -------------------------- | --------------- |
-| Type 3 and 6 (Temperature) | MA10300 | 👍 Good, up to two Temperature values and a humidity value |
+| Type 3, 4 and 6 (Temperature) | MA10300 | 👍 Good, up to two Temperature values and a humidity value |
 | Type 11 (Wind) | MA10660 | 👍Good, displaying WindSpeed (ws), WindGust (wg) and WindDirection (wd) |
 | Type 8 (Rain) | MA10650 | 🟨 Usable, currently only displaying Temperature (t1) and Rain of the last 24h |
 
