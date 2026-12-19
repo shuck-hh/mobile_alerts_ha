@@ -52,7 +52,7 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             
             # Transform: comma-string -> list
             raw_device_ids = user_input["device_ids"]
-            device_list = [d.strip().upper() for d in raw_device_ids.split(",") if d.strip()]
+            device_list = [d.strip().upper() for d in device_list if d.strip()]
             device_list = list(dict.fromkeys(device_list))
             
             # Check every device ID
