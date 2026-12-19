@@ -101,7 +101,7 @@ class MobileAlertsSensor(CoordinatorEntity, SensorEntity):
             identifiers={(DOMAIN, device_id)},
             name=device_name,
             manufacturer="Mobile Alerts",
-            model=f"Typ {self.coordinator.data[device_id].get('devicetypeid', 'Unknown')}",
+            model=f"Type {self.coordinator.data[device_id].get('devicetypeid', 'Unknown')}",
         )
 
     @property
