@@ -15,6 +15,7 @@ DATA_SCHEMA = vol.Schema({
     vol.Required("phone_id"): str,
     vol.Required("device_ids"): SelectSelector(
         SelectSelectorConfig(
+            options=[],
             multiple=True,
             custom_value=True,
             mode=SelectSelectorMode.DROPDOWN
