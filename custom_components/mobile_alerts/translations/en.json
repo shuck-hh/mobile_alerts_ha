@@ -42,7 +42,7 @@
         },
         "data_description": {
           "phone_id": "The 12-digit ID from the smartphone app settings.",
-          "device_ids": "One or more 12-digit sensor IDs, separated by commas (e.g. 063D2B808FDA, 021A3B4C5D6E)."
+          "device_ids": "One or more 12-digit sensor IDs (e.g. 063D2B808FDA, 021A3B4C5D6E)."
         }
       }
     },
