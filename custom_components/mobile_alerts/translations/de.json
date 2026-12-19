@@ -48,6 +48,7 @@
     },
     "error": {
       "invalid_device_ids": "Bitte gib mindestens eine gültige Geräte-ID ein.",
+      "invalid_phone_id": "Die eingegebene Phone-ID ist ungültig. Bitte überprüfe deine Eingabe.",
       "NaN": "Bitte gib einen gültigen Abfrageintervall ein."
     }
   }

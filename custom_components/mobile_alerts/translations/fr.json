@@ -48,6 +48,7 @@
     },
     "error": {
       "invalid_device_ids": "Veuillez saisir au moins un identifiant d'appareil valide.",
+      "invalid_phone_id": "L'identifiant de téléphone saisi n'est pas valide. Veuillez vérifier ce que vous avez saisi.",
       "NaN": "Veuillez saisir un intervalle de sondage valide."
     }
   }

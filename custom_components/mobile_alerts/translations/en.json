@@ -42,6 +42,7 @@
         },
         "data_description": {
           "phone_id": "The 12-digit ID from the smartphone app settings.",
+          "invalid_phone_id": "The phone ID you entered is not valid. Please check your entry.",
           "device_ids": "One or more 12-digit sensor IDs (e.g. 063D2B808FDA, 021A3B4C5D6E)."
         }
       }

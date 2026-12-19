@@ -48,6 +48,7 @@
     },
     "error": {
       "invalid_device_ids": "Please enter at least one valid device ID.",
+      "invalid_phone_id": "The phone ID you entered is not valid. Please check your entry.",
       "NaN": "Please enter a valid polling interval."
     }
   }

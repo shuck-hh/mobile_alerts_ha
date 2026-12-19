@@ -48,11 +48,26 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         errors = {}
 
         if user_input is not None:
+            phone_id = user_input["phone_id"].strip()
+            
             # Transform: comma-string -> list
             raw_device_ids = user_input["device_ids"]
             device_list = [d.strip().upper() for d in raw_device_ids.split(",") if d.strip()]
             device_list = list(dict.fromkeys(device_list))
+            
+            # Check every device ID
+            invalid_device_ids = False
+            for id in device_list:
+                id_len = len(id)
+                if id_len != 12:
+                    errors["device_ids"] = "invalid_device_ids"
+                    invalid_device_ids = True
 
+            # Check the phone ID
+            invalid_phone_id = False
+            phone_id_len = len(phone_id)
+            if phone_id_len != 12:
+                errors["phone_id"] = "invalid_phone_id"
             try:
                 interval_min = int(user_input["data-interval-min"])
                 interval_sec = int(user_input["data-interval-sec"])
@@ -71,13 +86,13 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["data-interval-sec"] = "NaN"
             elif interval_min >= 0 and interval_sec >= 0 and interval_sec <= 59:
                 if interval_min > 0 or interval_sec > 0:
-                    if not device_list:
+                    if not device_list or invalid_device_ids == True:
                         errors["device_ids"] = "invalid_device_ids"
                     else:
                         return self.async_create_entry(
                             title=f"Mobile Alerts ({user_input['phone_id']})",
                             data={
-                                "phone_id": user_input["phone_id"].strip(),
+                                "phone_id": phone_id,
                                 "device_ids": device_list,
                                 "data-interval-min": interval_min,
                                 "data-interval-sec": interval_sec,
