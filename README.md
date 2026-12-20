@@ -26,7 +26,7 @@ Currently, it's not published to the Marketplace's (former HACS) default list, s
 
 The setup will guide you through the rest.
 
-A PR to add it to [hacs/default](github.com/hacs/default) is currently running, so you won't have to add this repository manually in the future.
+A PR to add it to [hacs/default](https://github.com/hacs/default) is currently running, so you won't have to add this repository manually in the future.
 
 ## How it works
 
