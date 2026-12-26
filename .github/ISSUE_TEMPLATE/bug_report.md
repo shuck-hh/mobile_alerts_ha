@@ -8,6 +8,10 @@ type: Bug
 
 ---
 
+**Before you create an issue**
+ - [ ] I've made sure there is no open issue on the same topic
+ - [ ] I've made sure this issue occurs on the latest version of the integration
+
 **Describe the bug**
 A clear and concise description of what the bug is.
 
