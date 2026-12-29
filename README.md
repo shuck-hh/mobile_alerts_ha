@@ -3,7 +3,7 @@
 [![Release](https://img.shields.io/github/v/release/shuck-hh/mobile_alerts_ha?include_prereleases)](https://github.com/shuck-hh/mobile_alerts_ha/releases)
 [![hassfest](https://github.com/shuck-hh/mobile_alerts_ha/actions/workflows/hassfest.yaml/badge.svg)](https://github.com/shuck-hh/mobile_alerts_ha/actions/workflows/hassfest.yaml)
 [![HACS Action](https://github.com/shuck-hh/mobile_alerts_ha/actions/workflows/validate_hacs.yaml/badge.svg)](https://github.com/shuck-hh/mobile_alerts_ha/actions/workflows/validate_hacs.yaml)
-[![Quality scale](https://img.shields.io/badge/quality_scale-bronze-CD7F32)](https://www.home-assistant.io/docs/quality_scale/)
+<!--[![Quality scale](https://img.shields.io/badge/quality_scale-bronze-CD7F32)](https://www.home-assistant.io/docs/quality_scale/)-->
 [![Home Assistant](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fshuck-hh%2Fmobile_alerts_ha%2Fmain%2Fhacs.json&query=%24.homeassistant&label=Home%20Assistant&prefix=%E2%89%A5&color=blue)](https://www.home-assistant.io)
 [![License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![HACS](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
