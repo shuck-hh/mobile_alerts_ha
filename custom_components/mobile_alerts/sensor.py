@@ -3,7 +3,7 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import PERCENTAGE, UnitOfTemperature
+from homeassistant.const import PERCENTAGE, UnitOfTemperature, UnitOfSpeed
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
@@ -35,11 +35,11 @@ SENSOR_TYPES = {
     },
     "ws": {
         "device_class": SensorDeviceClass.WIND_SPEED,
-        "unit": "km/h",
+        "unit": UnitOfSpeed.METERS_PER_SECOND,
     },
     "wg": {
         "device_class": SensorDeviceClass.WIND_SPEED,
-        "unit": "km/h",
+        "unit": UnitOfSpeed.METERS_PER_SECOND,
     },
     "rt": {
         "device_class": SensorDeviceClass.PRECIPITATION,
