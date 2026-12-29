@@ -25,7 +25,7 @@
     },
     "binary_sensor": {
       "battery": {
-        "name": "Battery OK?"
+        "name": "Battery"
       }
     }
   },
