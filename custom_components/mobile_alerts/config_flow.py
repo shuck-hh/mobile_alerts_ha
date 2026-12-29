@@ -1,3 +1,5 @@
+import re
+
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.helpers.selector import (
@@ -58,15 +60,13 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             # Check every device ID
             invalid_device_ids = False
             for id in device_list:
-                id_len = len(id)
-                if id_len != 12:
+                if re.fullmatch(r"[0-9A-Fa-f]{12}", id) is None:
                     errors["device_ids"] = "invalid_device_ids"
                     invalid_device_ids = True
 
             # Check the phone ID
-            invalid_phone_id = False
-            phone_id_len = len(phone_id)
-            if phone_id_len != 12:
+            invalid_phone_id = re.fullmatch(r"[0-9A-Fa-f]{12}", phone_id) is None
+            if invalid_phone_id:
                 errors["phone_id"] = "invalid_phone_id"
             try:
                 interval_min = int(user_input["data-interval-min"])
@@ -86,11 +86,13 @@ class MobileAlertsConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                 errors["data-interval-sec"] = "NaN"
             elif interval_min >= 0 and interval_sec >= 0 and interval_sec <= 59:
                 if interval_min > 0 or interval_sec > 0:
-                    if not device_list or invalid_device_ids == True:
+                    if not device_list or invalid_device_ids:
                         errors["device_ids"] = "invalid_device_ids"
+                    elif invalid_phone_id:
+                        errors["phone_id"] = "invalid_phone_id"
                     else:
                         return self.async_create_entry(
-                            title=f"Mobile Alerts ({user_input['phone_id']})",
+                            title=f"Mobile Alerts ({phone_id})",
                             data={
                                 "phone_id": phone_id,
                                 "device_ids": device_list,
