@@ -24,6 +24,15 @@ Every sensor also displays a low battery warning
 
 Currently, it's not published to the Marketplace's (former HACS) default list, so you need to add this repository to the Marketplace sources. It's not that hard though...
 
+### Install via HACS/Marketplace
+
+1. Go to the Marketplace (on HA version 2026.10.* or older, HACS if installed).
+2. Search for `Mobile Alerts for Home Assistant`.
+3. Install the latest version.
+4. Done!
+
+### Install manually
+
 1. Go to the Marketplace (on HA version 2026.10.* or older, HACS if installed).
 2. Click `Add from link` (may be called slightly different in HACS).
 3. Paste the link to this repository into the text box: `https://github.com/shuck-hh/mobile_alerts_ha`.
